@@ -1,27 +1,217 @@
-<h1>El mercado en alerta: 3 temas críticos que están afectando a la bolsa</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMPLE MADRID | Templo de Fuerza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .text-huge { font-size: 15vw; line-height: 0.8; letter-spacing: -0.05em; }
+        
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(10,10,10,0) 0%, rgba(10,10,10,1) 100%);
+        }
 
-<p>El sentimiento del mercado actual es <strong>bearish</strong>, con una gran incertidumbre y volatilidad en los mercados financieros. A continuación, se presentan los 3 temas más críticos que están afectando a la bolsa en este momento.</p>
+        .vertical-line {
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, #ffffff, transparent);
+            height: 100%;
+        }
 
-<h2>Análisis detallado</h2>
+        .discipline-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: grayscale(100%);
+        }
+        .discipline-card:hover {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(255,255,255,0.1);
+        }
 
-<p>1. <strong>La política monetaria del Fed</strong>: La decisión del Fed de mantener la tasa de interés estable ha generado una gran expectación en el mercado. Mientras que algunos analistas consideran que esta decisión es un paso positivo para la economía, otros creen que puede generar una mayor inflación y volatilidad en los mercados. Por ejemplo, <a href="https://www.cnbc.com/">CNBC</a> reporta que el presidente del Fed, Jerome Powell, ha expresado su preocupación por la inflación, mientras que <a href="https://www.reuters.com/">Reuters</a> informa que algunos analistas creen que la tasa de interés estable puede generar un crecimiento económico más lento.</p>
+        .noise-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 50;
+        }
 
-<p>2. <strong>La competencia en el sector tecnológico</strong>: La competencia en el sector tecnológico está aumentando, con empresas como <a href="https://www.nvidia.com/">NVIDIA</a> y <a href="https://www.amd.com/">AMD</a> luchando por el liderazgo en el mercado de chips de computadora. Mientras que algunos analistas consideran que NVIDIA tiene una ventaja significativa, otros creen que AMD puede recuperar terreno. Por ejemplo, <a href="https://www.bloomberg.com/">Bloomberg</a> informa que NVIDIA ha anunciado un nuevo chip de computadora que puede revolucionar el mercado, mientras que <a href="https://www.forbes.com/">Forbes</a> reporta que AMD ha anunciado un nuevo procesador que puede competir con NVIDIA.</p>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: 200%;
+            animation: marquee 30s linear infinite;
+        }
 
-<p>3. <strong>La incertidumbre política</strong>: La incertidumbre política en Estados Unidos y en otros países está generando una gran volatilidad en los mercados financieros. La nominación de Kevin Warsh como presidente del Fed ha generado una gran expectación, y algunos analistas creen que puede tener un impacto significativo en la política monetaria del país. Mientras que algunos analistas consideran que Warsh puede ser un líder efectivo, otros creen que puede generar una mayor incertidumbre en el mercado. Por ejemplo, <a href="https://www.wsj.com/">The Wall Street Journal</a> informa que Warsh ha expresado su apoyo a una política monetaria más restrictiva, mientras que <a href="https://www.ft.com/">The Financial Times</a> reporta que algunos analistas creen que Warsh puede generar una mayor volatilidad en los mercados.</p>
+        .btn-temple {
+            position: relative;
+            padding: 1rem 2.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .btn-temple::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: #fff;
+            transition: all 0.4s;
+            z-index: -1;
+        }
+        .btn-temple:hover { color: #000; border-color: #fff; }
+        .btn-temple:hover::before { left: 0; }
 
-<h2>Conclusión</h2>
+        .image-overlay {
+            background: rgba(0,0,0,0.5);
+            mix-blend-mode: multiply;
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-bg"></div>
 
-<p>En resumen, el mercado actual está caracterizado por una gran incertidumbre y volatilidad. Los 3 temas más críticos que están afectando a la bolsa en este momento son la política monetaria del Fed, la competencia en el sector tecnológico y la incertidumbre política. Los inversores deben estar atentos a estos temas y considerar diversificar sus carteras para minimizar el riesgo. Es importante tener en cuenta que la situación puede cambiar rápidamente, y es fundamental estar informado y actualizado sobre los últimos acontecimientos en el mercado.</p>
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full z-40 px-8 py-6 flex justify-between items-center mix-blend-difference">
+        <div class="flex items-center gap-2">
+            <span class="text-3xl font-serif italic tracking-tighter">Temple</span>
+            <div class="w-px h-8 bg-white/50 mx-2"></div>
+            <span class="text-xs uppercase tracking-[0.4em] font-bold">Madrid</span>
+        </div>
+        <div class="hidden md:flex items-center gap-12 text-[10px] uppercase tracking-[0.3em] font-bold">
+            <a href="#" class="hover:text-white/60 transition-colors">Entrenamiento</a>
+            <a href="#" class="hover:text-white/60 transition-colors">Horarios</a>
+            <a href="#" class="hover:text-white/60 transition-colors">Tarifas</a>
+            <a href="#" class="px-6 py-2 border border-white hover:bg-white hover:text-black transition-all">Reservar</a>
+        </div>
+    </nav>
 
-<p>Algunas de las acciones que pueden ser afectadas por estos temas incluyen:</p>
+    <!-- HERO -->
+    <section class="h-screen relative flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Temple Gym" class="w-full h-full object-cover filter brightness-[0.4] contrast-[1.2]">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
 
-<ul>
- <li><a href="https://www.apple.com/">Apple</a> (AAPL)</li>
- <li><a href="https://www.microsoft.com/">Microsoft</a> (MSFT)</li>
- <li><a href="https://www.amazon.com/">Amazon</a> (AMZN)</li>
- <li><a href="https://www.nvidia.com/">NVIDIA</a> (NVDA)</li>
- <li><a href="https://www.intc.com/">Intel</a> (INTC)</li>
-</ul>
+        <div class="relative z-10 text-center px-4">
+            <h2 class="text-[10px] uppercase tracking-[0.6em] font-bold mb-8 text-white/60 animate-in fade-in slide-in-from-bottom-10 duration-1000">Templo de la Fuerza</h2>
+            <h1 class="text-6xl md:text-9xl font-black uppercase tracking-tighter mb-12 animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-200">
+                TEMPLE<br/><span class="font-serif italic font-normal normal-case">Madrid</span>
+            </h1>
+            <div class="flex flex-col md:flex-row gap-6 justify-center animate-in fade-in slide-in-from-bottom-14 duration-1000 delay-300">
+                <a href="#" class="btn-temple uppercase text-xs tracking-[0.3em] font-bold">Reserva tu Clase</a>
+                <a href="#" class="px-10 py-4 text-xs uppercase tracking-[0.3em] font-bold flex items-center gap-4 hover:bg-white/10 transition-colors border border-white/20">
+                    Nuestra Filosofía
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+        </div>
 
-<p>Es importante recordar que la inversión en el mercado de valores conlleva riesgos, y es fundamental hacer una investigación exhaustiva y considerar sus objetivos financieros y tolerancia al riesgo antes de tomar cualquier decisión de inversión.</p>
+        <!-- Vertical decoration -->
+        <div class="absolute right-12 bottom-0 h-48 w-px bg-white/20 hidden lg:block"></div>
+        <div class="absolute left-10 top-0 h-64 w-px bg-white/20 hidden lg:block"></div>
+    </section>
+
+    <!-- TEXT MARQUEE -->
+    <div class="py-12 bg-white text-black overflow-hidden select-none">
+        <div class="animate-marquee whitespace-nowrap text-8xl font-black uppercase tracking-tighter">
+            DISCIPLINA — TÉCNICA — FUERZA — COMUNIDAD — TEMPLE — DISCIPLINA — TÉCNICA — FUERZA — COMUNIDAD — TEMPLE —
+        </div>
+    </div>
+
+    <!-- DISCIPLINES -->
+    <section class="py-32 px-8 lg:px-24">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+            <!-- P0WERLIFTING -->
+            <div class="discipline-card relative aspect-[3/4] overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop" 
+                     class="absolute inset-0 w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 group-hover:bg-black/20 transition-all"></div>
+                <div class="absolute bottom-12 left-10">
+                    <h3 class="text-3xl font-black uppercase tracking-tighter mb-2">Powerlifting</h3>
+                    <p class="text-xs uppercase tracking-widest text-white/60">Sentadilla — Banca — Peso Muerto</p>
+                </div>
+            </div>
+
+            <!-- PERSONAL TRAINING -->
+            <div class="discipline-card relative aspect-[3/4] overflow-hidden group lg:mt-24">
+                <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=1974&auto=format&fit=crop" 
+                     class="absolute inset-0 w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 group-hover:bg-black/20 transition-all"></div>
+                <div class="absolute bottom-12 left-10">
+                    <h3 class="text-3xl font-black uppercase tracking-tighter mb-2">Personal Training</h3>
+                    <p class="text-xs uppercase tracking-widest text-white/60">Enfoque 100% Individualizado</p>
+                </div>
+            </div>
+
+            <!-- FUNCTIONAL -->
+            <div class="discipline-card relative aspect-[3/4] overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=2069&auto=format&fit=crop" 
+                     class="absolute inset-0 w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 group-hover:bg-black/20 transition-all"></div>
+                <div class="absolute bottom-12 left-10">
+                    <h3 class="text-3xl font-black uppercase tracking-tighter mb-2">High Perf</h3>
+                    <p class="text-xs uppercase tracking-widest text-white/60">Condición Física de Élite</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="py-48 text-center px-4 overflow-hidden relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[30vw] font-black text-white/[0.03] select-none uppercase tracking-tighter">TEMPLE</div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <span class="text-5xl md:text-7xl font-serif italic mb-12 block">"No es solo un gimnasio, es el compromiso contigo mismo llevado al extremo."</span>
+            <div class="w-12 h-px bg-white mx-auto mb-8"></div>
+            <p class="text-[10px] uppercase tracking-[0.5em] font-bold text-white/50">Fundado sobre la disciplina técnica</p>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-32 bg-[#111] border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col lg:flex-row justify-between items-center gap-12">
+            <div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">¿Listo para<br/>entrar en el Templo?</h2>
+                <p class="text-white/50 max-w-md">Reserva tu plaza para entrenamiento personal o clases grupales. Plazas limitadas para garantizar la calidad técnica.</p>
+            </div>
+            <div class="flex flex-col gap-4 w-full md:w-auto">
+                <a href="#" class="btn-temple text-center text-xs tracking-[0.3em] font-bold">Acceder al Portal de Socios</a>
+                <p class="text-[10px] text-center uppercase tracking-widest text-white/30">Ya disponible para miembros habituales</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-24 px-8 border-t border-white/5 text-[10px] uppercase tracking-[0.4em] font-bold text-white/40">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div class="col-span-2">
+                <span class="text-2xl font-serif italic text-white tracking-tighter normal-case">Temple Madrid</span>
+                <p class="mt-6 max-w-xs leading-loose">C. Helsinki, 4, 28232 Las Rozas de Madrid, Madrid.<br/>Entrenamiento de alto rendimiento.</p>
+            </div>
+            <div>
+                <h4 class="text-white mb-6">Social</h4>
+                <a href="https://www.instagram.com/temple.madrid/" target="_blank" class="block mb-4 hover:text-white transition-colors">Instagram</a>
+                <a href="#" class="block mb-4 hover:text-white transition-colors">TikTok</a>
+            </div>
+            <div>
+                <h4 class="text-white mb-6">Legal</h4>
+                <a href="#" class="block mb-4 hover:text-white transition-colors">Privacidad</a>
+                <a href="#" class="block mb-4 hover:text-white transition-colors">Copyright 2024</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
